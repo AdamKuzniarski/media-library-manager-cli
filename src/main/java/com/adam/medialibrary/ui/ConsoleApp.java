@@ -98,4 +98,20 @@ public class ConsoleApp {
             }
         }
     }
+    private MediaStatus readMediaStatus() {
+        System.out.println("Choose status:");
+        for (MediaStatus status : MediaStatus.values()) {
+            System.out.println("- " + status);
+        }
+        while (true) {
+            System.out.print("Status: ");
+            String input = scanner.nextLine().toUpperCase();
+
+            try {
+                return MediaStatus.valueOf(input);
+            }catch (IllegalArgumentException e){
+                System.out.println("Invalid status. Try again.");
+            }
+        }
+    }
 }
