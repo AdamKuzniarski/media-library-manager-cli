@@ -6,8 +6,7 @@ import com.adam.medialibrary.model.MediaType;
 import com.adam.medialibrary.service.MediaLibraryService;
 
 
-import java.util.Scanner;
-import java.util.Set;
+import java.util.*;
 
 public class ConsoleApp {
 
@@ -114,4 +113,68 @@ public class ConsoleApp {
             }
         }
     }
+
+    private Set<String> parseTags(String input){
+        Set<String> tags = new LinkedHashSet<>();
+
+        if(input == null || input.isBlank()){
+            return tags;
+        }
+
+        String[] parts = input.split(",");
+        for (String part : parts) {
+            String cleaned = part.trim();
+            if(!cleaned.isBlank()){
+                tags.add(cleaned.toLowerCase());
+            }
+        }
+        return tags;
+    }
+
+    private void showAllMedia() {
+        List<MediaItem> items  = libraryService.getAllMedia();
+
+        if(items.isEmpty()){
+            System.out.println("No media found");
+            return;
+        }
+
+        System.out.println("--- All Media ---");
+        for (MediaItem item : items) {
+            System.out.println(item);
+        }
+    }
+
+    private void searchByTitle() {
+        System.out.println("Search query:");
+        String query = scanner.nextLine();
+
+        List<MediaItem> results = libraryService.searchByTitle(query);
+        if(results.isEmpty()){
+            System.out.println("No media found matching: " + query);
+            return;
+        }
+        System.out.println("--- Results ---");
+        for (MediaItem item : results) {
+            System.out.println(item);
+        }
+    }
+    private void removeById() {
+        System.out.print("ID to remove: ");
+        String input = scanner.nextLine().trim();
+
+        try {
+            UUID id = UUID.fromString(input);
+            boolean removed = libraryService.removeById(id);
+
+            if (removed) {
+                System.out.println("Media removed.");
+            } else {
+                System.out.println("No media found for that ID.");
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid UUID format.");
+        }
+    }
+
 }
