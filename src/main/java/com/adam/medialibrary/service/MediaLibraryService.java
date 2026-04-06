@@ -35,5 +35,9 @@ public class MediaLibraryService {
         return results;
     }
 
+public boolean removeById(UUID id){
+        return itemsById.remove(id) != null;
+}
+
 
 }
