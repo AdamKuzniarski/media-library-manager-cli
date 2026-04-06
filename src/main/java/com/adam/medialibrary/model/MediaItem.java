@@ -56,5 +56,26 @@ public class MediaItem {
         this.status = Objects.requireNonNull(status, "Status must not be null");
     }
 
-    
+    public Set<String> getTags(){
+        return Set.copyOf(tags);
+    }
+
+    public boolean matchesTitle(String query){
+        if(query == null || query.isBlank()) {
+            return false;
+        }
+        return title.toLowerCase().contains(query.toLowerCase());
+    }
+
+    @Override
+    public String toString() {
+        return "MediaItem{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", type=" + type +
+                ", releaseYear=" + releaseYear +
+                ", status=" + status +
+                ", tags=" + tags +
+                '}';
+    }
 }
