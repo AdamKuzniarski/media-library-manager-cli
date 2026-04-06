@@ -1,9 +1,13 @@
 package com.adam.medialibrary.ui;
 
+import com.adam.medialibrary.model.MediaItem;
+import com.adam.medialibrary.model.MediaStatus;
+import com.adam.medialibrary.model.MediaType;
 import com.adam.medialibrary.service.MediaLibraryService;
 
 
 import java.util.Scanner;
+import java.util.Set;
 
 public class ConsoleApp {
 
@@ -47,4 +51,51 @@ public class ConsoleApp {
 
     }
 
+    private void addDemoData() {
+        libraryService.seedDemoData();
+        System.out.println("Demo data has been added");
+    }
+
+    private void addMedia() {
+        try {
+            System.out.print("Title: ");
+            String title = scanner.nextLine();
+
+            MediaType type = readMediaType();
+
+            System.out.print("Release year: ");
+            int releaseYear = Integer.parseInt(scanner.nextLine());
+
+            MediaStatus status = readMediaStatus();
+
+            System.out.print("Tags (comma-separated, optional): ");
+            String tagsInput = scanner.nextLine();
+            Set<String> tags = parseTags(tagsInput);
+
+            MediaItem item = libraryService.addMedia(title, type, releaseYear, status, tags);
+            System.out.println("Added " + item.getId());
+        } catch (NumberFormatException e){
+            System.out.println("Release year must be a number");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Could not add media: " + e.getMessage());
+        }
+    }
+
+    private MediaType readMediaType() {
+        System.out.println("Choose type:");
+        for (MediaType type : MediaType.values()) {
+            System.out.println("- " + type);
+        }
+
+        while (true) {
+            System.out.print("Type: ");
+            String input = scanner.nextLine().toUpperCase();
+
+            try {
+                return MediaType.valueOf(input);
+            }catch (IllegalArgumentException e){
+                System.out.println("Invalid type. Try again.");
+            }
+        }
+    }
 }
