@@ -6,14 +6,17 @@ import java.util.*;
 
 public class InMemoryMediaRepository implements MediaRepository {
 
+    private final Map<UUID, MediaItem> itemsById = new LinkedHashMap<>();
+
     @Override
     public MediaItem save(MediaItem mediaItem) {
-        return null;
+   itemsById.put(mediaItem.getId(), mediaItem);
+        return mediaItem;
     }
 
     @Override
     public Optional<MediaItem> findById(UUID id) {
-        return Optional.empty();
+        return Optional.ofNullable(itemsById.get(id));
     }
 
     @Override
