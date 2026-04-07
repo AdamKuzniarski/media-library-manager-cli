@@ -31,11 +31,11 @@ public class InMemoryMediaRepository implements MediaRepository {
 
     @Override
     public boolean isEmpty() {
-        return false;
+        return itemsById.isEmpty();
     }
 
     @Override
     public int count() {
-        return 0;
+        return itemsById.size();
     }
 }
