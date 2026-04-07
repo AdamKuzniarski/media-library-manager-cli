@@ -21,12 +21,12 @@ public class InMemoryMediaRepository implements MediaRepository {
 
     @Override
     public List<MediaItem> findAll() {
-        return List.of();
+        return new ArrayList<>(itemsById.values());
     }
 
     @Override
     public boolean deleteById(UUID id) {
-        return false;
+        return itemsById.remove(id) != null;
     }
 
     @Override
