@@ -1,11 +1,14 @@
 package com.adam.medialibrary.service;
 
+import com.adam.medialibrary.model.LibraryStats;
 import com.adam.medialibrary.model.MediaItem;
 import com.adam.medialibrary.model.MediaStatus;
 import com.adam.medialibrary.model.MediaType;
 import com.adam.medialibrary.repository.MediaRepository;
 
 import java.util.*;
+
+import static com.adam.medialibrary.model.MediaStatus.*;
 
 public class MediaLibraryService {
 
@@ -67,6 +70,28 @@ public class MediaLibraryService {
 
         addMedia("Interstellar", MediaType.MOVIE, 2014, MediaStatus.COMPLETED, new LinkedHashSet<>(Set.of("space", "drama")));
 
-        addMedia("Arcane", MediaType.SERIES, 2021, MediaStatus.PLANNED, new LinkedHashSet<>(Set.of("animation", "fantasy")));
+        addMedia("Arcane", MediaType.SERIES, 2021, PLANNED, new LinkedHashSet<>(Set.of("animation", "fantasy")));
+    }
+
+    public LibraryStats calculateStats() {
+        List<MediaItem> items = mediaRepository.findAll();
+
+        int totalItems = items.size();
+        int plannedItems = 0;
+        int inProgressItems = 0;
+        int completedItems = 0;
+        int droppedItems = 0;
+
+        for(MediaItem item : items) {
+            switch (item.getType()) {
+                case PLANNED -> plannedItems++;
+                case IN_PROGRESS -> inProgressItems++;
+                case COMPLETED -> completedItems++;
+                case DROPPED -> droppedItems++;
+            }
+        }
+        return new LibraryStats(
+                totalItems, plannedItems, inProgressItems, completedItems, droppedItems
+        );
     }
 }
