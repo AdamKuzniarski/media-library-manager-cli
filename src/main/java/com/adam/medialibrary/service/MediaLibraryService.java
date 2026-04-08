@@ -49,15 +49,15 @@ public class MediaLibraryService {
     }
 
     public boolean isEmpty() {
-        return itemsById.isEmpty();
+        return mediaRepository.isEmpty();
     }
 
     public int size() {
-        return itemsById.size();
+        return mediaRepository.count();
     }
 
     public void seedDemoData() {
-        if (!itemsById.isEmpty()) {
+        if (!mediaRepository.isEmpty()) {
             return;
         }
 
