@@ -1,5 +1,6 @@
 package com.adam.medialibrary.ui;
 
+import com.adam.medialibrary.model.LibraryStats;
 import com.adam.medialibrary.model.MediaItem;
 import com.adam.medialibrary.model.MediaStatus;
 import com.adam.medialibrary.model.MediaType;
@@ -31,6 +32,7 @@ public class ConsoleApp {
                 case "3" -> showAllMedia();
                 case "4" -> searchByTitle();
                 case "5" -> removeById();
+                case "6" -> showStatistics();
                 case "0" -> {
                     running = false;
                     System.out.println("Bye...");
@@ -48,6 +50,7 @@ public class ConsoleApp {
         System.out.println("3 - Show all media");
         System.out.println("4 - Search by title");
         System.out.println("5 - Remove by ID");
+        System.out.println("6 - Show statistics");
         System.out.println("0 - Exit");
         System.out.println("Choose an option: ");
 
@@ -178,6 +181,16 @@ public class ConsoleApp {
         } catch (IllegalArgumentException e) {
             System.out.println("Invalid UUID format.");
         }
+    }
+    private void showStatistics() {
+        LibraryStats stats = libraryService.calculateStats();
+
+        System.out.println("--- Library Statistics ---");
+        System.out.println("Total items" + stats.totalItems());
+        System.out.println("Planned: " +  stats.plannedItems());
+        System.out.println("In progress: " +  stats.inProgressItems());
+        System.out.println("Completed: " +  stats.completedItems());
+        System.out.println("Dropped: " +  stats.droppedItems());
     }
 
 }
