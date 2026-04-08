@@ -3,6 +3,8 @@ package com.adam.medialibrary.ui;
 import com.adam.medialibrary.model.MediaItem;
 import com.adam.medialibrary.model.MediaStatus;
 import com.adam.medialibrary.model.MediaType;
+import com.adam.medialibrary.repository.InMemoryMediaRepository;
+import com.adam.medialibrary.repository.MediaRepository;
 import com.adam.medialibrary.service.MediaLibraryService;
 
 
@@ -11,7 +13,8 @@ import java.util.*;
 public class ConsoleApp {
 
     private final Scanner scanner = new Scanner(System.in);
-    private final MediaLibraryService libraryService = new MediaLibraryService();
+    private final MediaRepository mediaRepository = new InMemoryMediaRepository();
+    private final MediaLibraryService libraryService = new MediaLibraryService(mediaRepository);
 
     public void start() {
         boolean running = true;
@@ -46,7 +49,7 @@ public class ConsoleApp {
         System.out.println("4 - Search by title");
         System.out.println("5 - Remove by ID");
         System.out.println("0 - Exit");
-        System.out.println("Choose an option");
+        System.out.println("Choose an option: ");
 
     }
 
