@@ -83,7 +83,7 @@ public class MediaLibraryService {
         int droppedItems = 0;
 
         for(MediaItem item : items) {
-            switch (item.getType()) {
+            switch (item.getStatus()) {
                 case PLANNED -> plannedItems++;
                 case IN_PROGRESS -> inProgressItems++;
                 case COMPLETED -> completedItems++;

@@ -185,7 +185,12 @@ public class ConsoleApp {
     private void showStatistics() {
         LibraryStats stats = libraryService.calculateStats();
 
-
+        System.out.println("--- Library Statistics ---");
+        System.out.println("Total items" + stats.totalItems());
+        System.out.println("Planned: " +  stats.plannedItems());
+        System.out.println("In progress: " +  stats.inProgressItems());
+        System.out.println("Completed: " +  stats.completedItems());
+        System.out.println("Dropped: " +  stats.droppedItems());
     }
 
 }
